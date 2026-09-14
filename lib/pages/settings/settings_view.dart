@@ -282,7 +282,7 @@ class _ProfileHeader extends StatelessWidget {
                 ),
                 IconButton(
                   icon: Icon(Icons.qr_code_2, size: 24, color: accent),
-                  tooltip: l10n.share,
+                  tooltip: l10n.settingsMyQrCode,
                   onPressed: () => showQrCodeViewer(context, mxid),
                 ),
               ],
