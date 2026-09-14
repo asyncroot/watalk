@@ -159,67 +159,81 @@ class _ChatListViewState extends State<ChatListView> {
             ),
           ],
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _currentIndex,
-          onDestinationSelected: (int index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
-          indicatorColor: FluffyThemes.whatsappSecondaryGreen.withAlpha(80),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.chat_outlined),
-              selectedIcon: const Icon(Icons.chat, color: FluffyThemes.whatsappPrimaryGreen),
-              label: L10n.of(context).chats,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.update_outlined),
-              selectedIcon: const Icon(Icons.update, color: FluffyThemes.whatsappPrimaryGreen),
-              label: L10n.of(context).status,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.groups_outlined),
-              selectedIcon: const Icon(Icons.groups, color: FluffyThemes.whatsappPrimaryGreen),
-              label: L10n.of(context).space,
-            ),
-            const NavigationDestination(
-              icon: Icon(Icons.call_outlined),
-              selectedIcon: Icon(Icons.call, color: FluffyThemes.whatsappPrimaryGreen),
-              label: 'Calls',
-            ),
-          ],
-        ),
-        floatingActionButton: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 44,
-              height: 44,
-              margin: const EdgeInsets.only(bottom: 12),
-              child: FloatingActionButton(
-                heroTag: 'ai_fab',
-                elevation: 2,
-                backgroundColor: Theme.of(context).brightness == Brightness.dark
-                    ? const Color(0xFF202C33)
-                    : const Color(0xFFF0F2F5),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                onPressed: () => context.go('/rooms/newprivatechat'),
-                child: const Icon(Icons.auto_awesome, color: Color(0xFF00A884), size: 22),
+        bottomNavigationBar: NavigationBarTheme(
+          data: NavigationBarThemeData(
+            backgroundColor: Theme.of(context).brightness == Brightness.dark
+                ? FluffyThemes.whatsappDarkSurface
+                : Colors.white,
+            indicatorColor: FluffyThemes.whatsappSecondaryGreen.withAlpha(80),
+            labelTextStyle: WidgetStateProperty.resolveWith(
+              (states) => TextStyle(
+                fontSize: 12,
+                fontWeight: states.contains(WidgetState.selected)
+                    ? FontWeight.w600
+                    : FontWeight.normal,
+                color: _navigationColor(context, states),
               ),
             ),
-            FloatingActionButton(
-              heroTag: 'chat_fab',
-              backgroundColor: const Color(0xFF25D366),
-              foregroundColor: Colors.white,
-              elevation: 3,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              onPressed: () => context.go('/rooms/newprivatechat'),
-              child: const Icon(Icons.chat, size: 24),
+            iconTheme: WidgetStateProperty.resolveWith(
+              (states) =>
+                  IconThemeData(color: _navigationColor(context, states)),
             ),
-          ],
+          ),
+          child: NavigationBar(
+            selectedIndex: _currentIndex,
+            onDestinationSelected: (int index) {
+              setState(() {
+                _currentIndex = index;
+              });
+            },
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.chat_outlined),
+                selectedIcon: const Icon(Icons.chat),
+                label: L10n.of(context).chats,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.update_outlined),
+                selectedIcon: const Icon(Icons.update),
+                label: L10n.of(context).status,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.groups_outlined),
+                selectedIcon: const Icon(Icons.groups),
+                label: L10n.of(context).space,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.call_outlined),
+                selectedIcon: const Icon(Icons.call),
+                label: L10n.of(context).calls,
+              ),
+            ],
+          ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          heroTag: 'chat_fab',
+          backgroundColor: FluffyThemes.whatsappSecondaryGreen,
+          foregroundColor: Colors.white,
+          elevation: 3,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          onPressed: () => context.go('/rooms/newprivatechat'),
+          child: const Icon(Icons.chat, size: 24),
         ),
       ),
     );
+  }
+
+  /// Selected destinations use the WhatsApp green, everything else stays on
+  /// the surface variant colour of the current theme.
+  Color _navigationColor(BuildContext context, Set<WidgetState> states) {
+    final theme = Theme.of(context);
+    if (!states.contains(WidgetState.selected)) {
+      return theme.colorScheme.onSurfaceVariant;
+    }
+    return theme.brightness == Brightness.dark
+        ? FluffyThemes.whatsappSecondaryGreen
+        : FluffyThemes.whatsappPrimaryGreen;
   }
 }

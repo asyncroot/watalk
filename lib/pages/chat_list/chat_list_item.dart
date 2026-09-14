@@ -67,271 +67,275 @@ class ChatListItem extends StatelessWidget {
         lastEvent != null &&
         room.getState(EventTypes.RoomMember, lastEvent.senderId) == null;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Material(
-        borderRadius: BorderRadius.circular(AppConfig.borderRadius),
-        clipBehavior: Clip.hardEdge,
-        color: backgroundColor,
-        child: FutureBuilder(
-          future: room.name.isEmpty ? room.loadHeroUsers() : null,
-          builder: (context, _) => HoverBuilder(
-            builder: (context, listTileHovered) => ListTile(
-              minVerticalPadding: 16,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-              onLongPress: () => onLongPress?.call(context),
-              leading: HoverBuilder(
-                builder: (context, hovered) => AnimatedScale(
-                  duration: FluffyThemes.animationDuration,
-                  curve: FluffyThemes.animationCurve,
-                  scale: hovered ? 1.05 : 1.0,
-                  child: SizedBox(
-                    width: Avatar.defaultSize,
-                    height: Avatar.defaultSize,
-                    child: Avatar(
-                      borderRadius: BorderRadius.circular(Avatar.defaultSize / 2),
-                      mxContent: room.avatar,
-                      size: Avatar.defaultSize,
-                      name: displayname,
-                      presenceUserId: directChatMatrixId,
-                      presenceBackgroundColor: backgroundColor,
-                      onTap: () => onLongPress?.call(context),
+    return Material(
+      color: backgroundColor,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FutureBuilder(
+            future: room.name.isEmpty ? room.loadHeroUsers() : null,
+            builder: (context, _) => HoverBuilder(
+              builder: (context, listTileHovered) => ListTile(
+                minVerticalPadding: 8,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                onLongPress: () => onLongPress?.call(context),
+                leading: HoverBuilder(
+                  builder: (context, hovered) => AnimatedScale(
+                    duration: FluffyThemes.animationDuration,
+                    curve: FluffyThemes.animationCurve,
+                    scale: hovered ? 1.05 : 1.0,
+                    child: SizedBox(
+                      width: Avatar.defaultSize,
+                      height: Avatar.defaultSize,
+                      child: Avatar(
+                        borderRadius: BorderRadius.circular(Avatar.defaultSize / 2),
+                        mxContent: room.avatar,
+                        size: Avatar.defaultSize,
+                        name: displayname,
+                        presenceUserId: directChatMatrixId,
+                        presenceBackgroundColor: backgroundColor,
+                        onTap: () => onLongPress?.call(context),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              title: Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      displayname,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      softWrap: false,
-                      style: TextStyle(
-                        fontWeight: room.hasNewMessages ? FontWeight.bold : FontWeight.w600,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ),
-                  if (isMuted)
-                    const Padding(
-                      padding: EdgeInsets.only(left: 4.0),
-                      child: Icon(Icons.notifications_off_outlined, size: 16),
-                    ),
-                  if (room.isLowPriority)
-                    Padding(
-                      padding: EdgeInsets.only(
-                        right: hasNotifications ? 4.0 : 0.0,
-                      ),
-                      child: Icon(
-                        Icons.low_priority,
-                        size: 16,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                  if (room.isFavourite)
-                    Padding(
-                      padding: EdgeInsets.only(
-                        right: hasNotifications ? 4.0 : 0.0,
-                      ),
-                      child: Icon(
-                        Icons.push_pin,
-                        size: 16,
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                  if (!room.isSpace && room.membership != Membership.invite)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 4.0),
+                title: Row(
+                  children: <Widget>[
+                    Expanded(
                       child: Text(
-                        room.latestEventReceivedTime.localizedTimeShort(
-                          context,
-                        ),
+                        displayname,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        softWrap: false,
                         style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: room.hasNewMessages
-                              ? FontWeight.bold
-                              : null,
-                          color: room.highlightCount >= 1
-                              ? theme.colorScheme.error
-                              : room.hasNewMessages
-                              ? theme.colorScheme.primary
-                              : null,
+                          fontWeight: room.hasNewMessages ? FontWeight.bold : FontWeight.w600,
+                          fontSize: 16,
                         ),
                       ),
                     ),
-                ],
-              ),
-              subtitle: Row(
-                children: [
-                  if (room.hasActiveMatrixRtcCall)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 4.0),
-                      child: ActiveCallIndicator(room: room),
-                    ),
-                  if (typingText.isEmpty &&
-                      ownMessage &&
-                      room.lastEvent?.status.isSending == true) ...[
-                    const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-                    ),
-                    const SizedBox(width: 4),
+                    if (isMuted)
+                      const Padding(
+                        padding: EdgeInsets.only(left: 4.0),
+                        child: Icon(Icons.notifications_off_outlined, size: 16),
+                      ),
+                    if (room.isLowPriority)
+                      Padding(
+                        padding: EdgeInsets.only(
+                          right: hasNotifications ? 4.0 : 0.0,
+                        ),
+                        child: Icon(
+                          Icons.low_priority,
+                          size: 16,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    if (room.isFavourite)
+                      Padding(
+                        padding: EdgeInsets.only(
+                          right: hasNotifications ? 4.0 : 0.0,
+                        ),
+                        child: Icon(
+                          Icons.push_pin,
+                          size: 16,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    if (!room.isSpace && room.membership != Membership.invite)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 4.0),
+                        child: Text(
+                          room.latestEventReceivedTime.localizedTimeShort(
+                            context,
+                          ),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: room.hasNewMessages
+                                ? FontWeight.bold
+                                : null,
+                            color: room.highlightCount >= 1
+                                ? theme.colorScheme.error
+                                : room.hasNewMessages
+                                ? theme.colorScheme.primary
+                                : null,
+                          ),
+                        ),
+                      ),
                   ],
-                  AnimatedSize(
-                    clipBehavior: Clip.hardEdge,
-                    duration: FluffyThemes.animationDuration,
-                    curve: FluffyThemes.animationCurve,
-                    child: typingText.isNotEmpty
-                        ? Padding(
-                            padding: const EdgeInsets.only(right: 4.0),
-                            child: TypingAnimation(size: 4.0),
-                          )
-                        : room.lastEvent?.relationshipType ==
-                              RelationshipTypes.thread
-                        ? Container(
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: theme.colorScheme.outline,
-                              ),
-                              borderRadius: BorderRadius.circular(
-                                AppConfig.borderRadius,
-                              ),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8.0,
-                            ),
-                            margin: const EdgeInsets.only(right: 4.0),
-                            child: Row(
-                              mainAxisSize: .min,
-                              children: [
-                                Icon(
-                                  Icons.message_outlined,
-                                  size: 12,
+                ),
+                subtitle: Row(
+                  children: [
+                    if (room.hasActiveMatrixRtcCall)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 4.0),
+                        child: ActiveCallIndicator(room: room),
+                      ),
+                    if (typingText.isEmpty &&
+                        ownMessage &&
+                        room.lastEvent?.status.isSending == true) ...[
+                      const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator.adaptive(strokeWidth: 2),
+                      ),
+                      const SizedBox(width: 4),
+                    ],
+                    AnimatedSize(
+                      clipBehavior: Clip.hardEdge,
+                      duration: FluffyThemes.animationDuration,
+                      curve: FluffyThemes.animationCurve,
+                      child: typingText.isNotEmpty
+                          ? Padding(
+                              padding: const EdgeInsets.only(right: 4.0),
+                              child: TypingAnimation(size: 4.0),
+                            )
+                          : room.lastEvent?.relationshipType ==
+                                RelationshipTypes.thread
+                          ? Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(
                                   color: theme.colorScheme.outline,
                                 ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  L10n.of(context).thread,
-                                  style: TextStyle(fontSize: 11),
+                                borderRadius: BorderRadius.circular(
+                                  AppConfig.borderRadius,
                                 ),
-                              ],
-                            ),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
-                  Expanded(
-                    child: typingText.isNotEmpty
-                        ? Text(
-                            typingText,
-                            style: TextStyle(color: theme.colorScheme.secondary),
-                            maxLines: 1,
-                            softWrap: false,
-                          )
-                        : FutureBuilder(
-                            key: ValueKey(
-                              '${lastEvent?.eventId}_${lastEvent?.type}_${lastEvent?.redacted}',
-                            ),
-                            future: needLastEventSender
-                                ? lastEvent.calcLocalizedBody(
-                                    MatrixLocals(L10n.of(context)),
-                                    hideReply: true,
-                                    hideEdit: true,
-                                    plaintextBody: true,
-                                    removeMarkdown: true,
-                                    withSenderNamePrefix:
-                                        (!isDirectChat ||
-                                        directChatMatrixId !=
-                                            room.lastEvent?.senderId),
-                                  )
-                                : null,
-                            initialData: lastEvent?.calcLocalizedBodyFallback(
-                              MatrixLocals(L10n.of(context)),
-                              hideReply: true,
-                              hideEdit: true,
-                              plaintextBody: true,
-                              removeMarkdown: true,
-                              withSenderNamePrefix:
-                                  (!isDirectChat ||
-                                  directChatMatrixId !=
-                                      room.lastEvent?.senderId),
-                            ),
-                            builder: (context, snapshot) => Row(
-                              children: [
-                                if (ownMessage && !room.isSpace && room.membership != Membership.invite) ...[
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0,
+                              ),
+                              margin: const EdgeInsets.only(right: 4.0),
+                              child: Row(
+                                mainAxisSize: .min,
+                                children: [
                                   Icon(
-                                    lastEvent?.status.isSending == true
-                                        ? Icons.access_time
-                                        : Icons.done_all,
-                                    size: 16,
-                                    color: lastEvent?.status.isSending == true
-                                        ? theme.colorScheme.outline
-                                        : const Color(0xFF53BDEB),
+                                    Icons.message_outlined,
+                                    size: 12,
+                                    color: theme.colorScheme.outline,
                                   ),
                                   const SizedBox(width: 4),
+                                  Text(
+                                    L10n.of(context).thread,
+                                    style: TextStyle(fontSize: 11),
+                                  ),
                                 ],
-                                Expanded(
-                                  child: Text(
-                                    room.membership == Membership.invite
-                                        ? (isDirectChat
-                                            ? L10n.of(context).newChatRequest
-                                            : L10n.of(context).inviteGroupChat)
-                                        : snapshot.data?.trim().replaceAll(
-                                                '\n',
-                                                ' ',
-                                              ) ??
-                                              L10n.of(context).noMessagesYet,
-                                    softWrap: false,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      decoration: room.lastEvent?.redacted == true
-                                          ? TextDecoration.lineThrough
-                                          : null,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                    Expanded(
+                      child: typingText.isNotEmpty
+                          ? Text(
+                              typingText,
+                              style: TextStyle(color: theme.colorScheme.secondary),
+                              maxLines: 1,
+                              softWrap: false,
+                            )
+                          : FutureBuilder(
+                              key: ValueKey(
+                                '${lastEvent?.eventId}_${lastEvent?.type}_${lastEvent?.redacted}',
+                              ),
+                              future: needLastEventSender
+                                  ? lastEvent.calcLocalizedBody(
+                                      MatrixLocals(L10n.of(context)),
+                                      hideReply: true,
+                                      hideEdit: true,
+                                      plaintextBody: true,
+                                      removeMarkdown: true,
+                                      withSenderNamePrefix:
+                                          (!isDirectChat ||
+                                          directChatMatrixId !=
+                                              room.lastEvent?.senderId),
+                                    )
+                                  : null,
+                              initialData: lastEvent?.calcLocalizedBodyFallback(
+                                MatrixLocals(L10n.of(context)),
+                                hideReply: true,
+                                hideEdit: true,
+                                plaintextBody: true,
+                                removeMarkdown: true,
+                                withSenderNamePrefix:
+                                    (!isDirectChat ||
+                                    directChatMatrixId !=
+                                        room.lastEvent?.senderId),
+                              ),
+                              builder: (context, snapshot) => Row(
+                                children: [
+                                  if (ownMessage && !room.isSpace && room.membership != Membership.invite) ...[
+                                    Icon(
+                                      lastEvent?.status.isSending == true
+                                          ? Icons.access_time
+                                          : Icons.done_all,
+                                      size: 16,
+                                      color: lastEvent?.status.isSending == true
+                                          ? theme.colorScheme.outline
+                                          : const Color(0xFF53BDEB),
+                                    ),
+                                    const SizedBox(width: 4),
+                                  ],
+                                  Expanded(
+                                    child: Text(
+                                      room.membership == Membership.invite
+                                          ? (isDirectChat
+                                              ? L10n.of(context).newChatRequest
+                                              : L10n.of(context).inviteGroupChat)
+                                          : snapshot.data?.trim().replaceAll(
+                                                  '\n',
+                                                  ' ',
+                                                ) ??
+                                                L10n.of(context).noMessagesYet,
+                                      softWrap: false,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        decoration: room.lastEvent?.redacted == true
+                                            ? TextDecoration.lineThrough
+                                            : null,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                  ),
-                  const SizedBox(width: 8),
-                  UnreadBubble(room: room),
-                ],
-              ),
-              onTap: onTap,
-              trailing: onForget == null
-                  ? room.membership == Membership.invite
-                        ? IconButton(
-                            tooltip: L10n.of(context).declineInvitation,
-                            icon: const Icon(Icons.delete_forever_outlined),
-                            color: theme.colorScheme.error,
-                            onPressed: () async {
-                              final consent = await showOkCancelAlertDialog(
-                                context: context,
-                                title: L10n.of(context).declineInvitation,
-                                message: L10n.of(context).areYouSure,
-                                okLabel: L10n.of(context).yes,
-                                isDestructive: true,
-                              );
-                              if (consent != OkCancelResult.ok) return;
-                              if (!context.mounted) return;
-                              await showFutureLoadingDialog(
-                                context: context,
-                                future: room.leave,
-                              );
-                            },
-                          )
-                        : null
-                  : IconButton(
-                      icon: const Icon(Icons.delete_outlined),
-                      onPressed: onForget,
                     ),
+                    const SizedBox(width: 8),
+                    UnreadBubble(room: room),
+                  ],
+                ),
+                onTap: onTap,
+                trailing: onForget == null
+                    ? room.membership == Membership.invite
+                          ? IconButton(
+                              tooltip: L10n.of(context).declineInvitation,
+                              icon: const Icon(Icons.delete_forever_outlined),
+                              color: theme.colorScheme.error,
+                              onPressed: () async {
+                                final consent = await showOkCancelAlertDialog(
+                                  context: context,
+                                  title: L10n.of(context).declineInvitation,
+                                  message: L10n.of(context).areYouSure,
+                                  okLabel: L10n.of(context).yes,
+                                  isDestructive: true,
+                                );
+                                if (consent != OkCancelResult.ok) return;
+                                if (!context.mounted) return;
+                                await showFutureLoadingDialog(
+                                  context: context,
+                                  future: room.leave,
+                                );
+                              },
+                            )
+                          : null
+                    : IconButton(
+                        icon: const Icon(Icons.delete_outlined),
+                        onPressed: onForget,
+                      ),
+              ),
             ),
           ),
-        ),
+          const Divider(height: 1, indent: 80),
+        ],
       ),
     );
   }
