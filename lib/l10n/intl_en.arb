@@ -2809,5 +2809,55 @@
         "placeholders": {
             "user": {"type": "String"}
         }
+    },
+    "settingsAccountSubtitle": "Security notifications, account management",
+    "@settingsAccountSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsChatSubtitle": "Theme, wallpapers, chat history",
+    "@settingsChatSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsNotificationsSubtitle": "Message, group & call tones",
+    "@settingsNotificationsSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsDevicesSubtitle": "Linked devices, active sessions",
+    "@settingsDevicesSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsChatBackupSubtitle": "End-to-end encrypted key backup",
+    "@settingsChatBackupSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsHelpPrivacy": "Help & Privacy",
+    "@settingsHelpPrivacy": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsHelpPrivacySubtitle": "Privacy policy, FAQs & contact support",
+    "@settingsHelpPrivacySubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsAboutSubtitle": "Version info & terms of service",
+    "@settingsAboutSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsProfileHint": "Tap to edit your name and photo",
+    "@settingsProfileHint": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsMyQrCode": "My QR code",
+    "@settingsMyQrCode": {
+        "type": "String",
+        "placeholders": {}
     }
 }

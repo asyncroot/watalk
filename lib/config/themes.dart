@@ -20,6 +20,11 @@ abstract class FluffyThemes {
   static const Color whatsappIncomingLight = Color(0xFFFFFFFF);
   static const Color whatsappOutgoingDark = Color(0xFF005C4B);
   static const Color whatsappIncomingDark = Color(0xFF202C33);
+  static const Color whatsappLightText = Color(0xFF1F2C34);
+  static const Color whatsappLightIcon = Color(0xFF54656F);
+  static const Color whatsappDarkIcon = Color(0xFF8696A0);
+  static const Color whatsappLightSelected = Color(0xFFF0F2F5);
+  static const Color whatsappDarkSelected = Color(0xFF2A3942);
 
   static const double maxTimelineWidth = columnWidth * 2;
 

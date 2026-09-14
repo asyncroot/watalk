@@ -20,7 +20,7 @@
             }
         }
     },
-    "account": "账户",
+    "account": "账号",
     "@account": {
         "type": "String",
         "placeholders": {}
@@ -2824,5 +2824,55 @@
                 "type": "String"
             }
         }
+    },
+    "settingsAccountSubtitle": "安全通知、更换手机号、账号管理",
+    "@settingsAccountSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsChatSubtitle": "主题、壁纸、聊天记录",
+    "@settingsChatSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsNotificationsSubtitle": "消息、群组及通话铃声",
+    "@settingsNotificationsSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsDevicesSubtitle": "已关联的设备、活跃会话",
+    "@settingsDevicesSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsChatBackupSubtitle": "端到端加密密钥与备份",
+    "@settingsChatBackupSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsHelpPrivacy": "帮助与隐私",
+    "@settingsHelpPrivacy": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsHelpPrivacySubtitle": "隐私政策、常见问题与联系支持",
+    "@settingsHelpPrivacySubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsAboutSubtitle": "版本信息与服务条款",
+    "@settingsAboutSubtitle": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsProfileHint": "点击可修改名称和头像",
+    "@settingsProfileHint": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "settingsMyQrCode": "我的二维码",
+    "@settingsMyQrCode": {
+        "type": "String",
+        "placeholders": {}
     }
 }
